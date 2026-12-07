@@ -1,0 +1,341 @@
+
+/* ==============================
+   ABOUT / OUR STORY PAGE
+================================ */
+
+.about-page {
+  --story-cream: #f7f2e8;
+  --story-green: #344b35;
+  --story-dark: #292821;
+  --story-terracotta: #c77b51;
+  --story-muted: #706c65;
+
+  background: var(--story-cream);
+  color: var(--story-dark);
+  overflow: hidden;
+}
+
+.section-container {
+  width: min(1160px, 88%);
+  margin-inline: auto;
+}
+
+/* ==============================
+   HERO
+================================ */
+
+.story-hero {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(41, 40, 33, 0.94),
+      rgba(52, 75, 53, 0.82)
+    );
+  color: var(--story-cream);
+}
+
+.story-hero-content {
+  max-width: 700px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--story-terracotta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.story-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+
+.story-hero p {
+  max-width: 520px;
+  margin: auto;
+  color: #f5efe3;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* ==============================
+   OUR BEGINNING
+================================ */
+
+.story-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+  padding-block: 110px;
+}
+
+.story-image {
+  position: relative;
+  min-height: 430px;
+}
+
+.story-image::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 1px solid var(--story-terracotta);
+  border-radius: 4px;
+}
+
+
+.story-image video {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
+
+.story-text h2,
+.philosophy-content h2,
+.section-heading h2,
+.story-cta h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.story-text h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0 0 24px;
+}
+
+.story-text p {
+  color: var(--story-muted);
+  font-size: 0.98rem;
+  line-height: 1.95;
+  margin-bottom: 16px;
+}
+
+/* ==============================
+   PHILOSOPHY
+================================ */
+
+.story-philosophy {
+  background: #eee7d9;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.philosophy-content {
+  max-width: 780px;
+}
+
+.philosophy-content h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0 0 25px;
+}
+
+.philosophy-content p {
+  color: var(--story-muted);
+  font-size: 1rem;
+  line-height: 1.9;
+  margin: 0 auto 16px;
+}
+
+.story-quote {
+  display: block;
+  max-width: 650px;
+  margin: 38px auto 0;
+  color: var(--story-green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ==============================
+   VALUES
+================================ */
+
+.story-values {
+  padding-block: 105px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin: 0 0 15px;
+}
+
+.section-heading p {
+  color: var(--story-muted);
+  line-height: 1.7;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.value-card {
+  text-align: center;
+  padding: 35px 20px;
+  background: #fffaf1;
+  border: 1px solid #e8dfd0;
+  border-radius: 5px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(41, 40, 33, 0.08);
+}
+
+.value-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #eee7d9;
+  color: var(--story-terracotta);
+  font-size: 1.6rem;
+}
+
+.value-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.value-card p {
+  color: var(--story-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ==============================
+   CALL TO ACTION
+================================ */
+
+.story-cta {
+  background: var(--story-green);
+  color: var(--story-cream);
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.story-cta .eyebrow {
+  color: #e6b18c;
+}
+
+.story-cta h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0 0 18px;
+}
+
+.story-cta p {
+  max-width: 550px;
+  margin: 0 auto 28px;
+  color: #e5e4d9;
+  line-height: 1.8;
+}
+
+.story-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: var(--story-terracotta);
+  color: #fffaf1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.story-button:hover {
+  background: #d49b55;
+  transform: translateY(-3px);
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+  .story-intro {
+    gap: 45px;
+    padding-block: 80px;
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .story-hero {
+    min-height: 280px;
+    padding-block: 65px;
+  }
+
+  .story-intro {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding-block: 70px;
+  }
+
+  .story-image {
+    min-height: 300px;
+  }
+
+  .story-image img {
+    height: 300px;
+  }
+
+  .story-philosophy {
+    padding-block: 75px;
+  }
+
+  .story-values {
+    padding-block: 75px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .value-card {
+    padding: 28px 20px;
+  }
+
+  .story-cta {
+    padding-block: 70px;
+  }
+}

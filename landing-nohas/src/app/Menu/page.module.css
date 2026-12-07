@@ -1,10 +1,10 @@
-.menuPage {
+.menuPage{
   min-height: 100vh;
   background: var(--Body_color);
   color: var(--text_color);
 }
 
-.menuPage .hero {
+.menuPage .hero{
   padding: clamp(64px, 9vw, 112px) 24px 76px;
   background:
     radial-gradient(ellipse at 50% 0, rgba(198, 154, 85, 0.18), transparent 58%),
@@ -14,7 +14,7 @@
 }
 
 .menuPage .eyebrow,
-.menuPage .sectionEyebrow {
+.menuPage .sectionEyebrow{
   margin: 0 0 14px;
   color: var(--brand-accent);
   font-size: 12px;
@@ -23,7 +23,7 @@
   text-transform: uppercase;
 }
 
-.menuPage .hero h1 {
+.menuPage .hero h1{
   margin: 0;
   color: var(--brand-primary);
   font-family: var(--font_heading);
@@ -32,7 +32,7 @@
   line-height: 1.05;
 }
 
-.menuPage .heroDescription {
+.menuPage .heroDescription{
   max-width: 520px;
   margin: 18px auto 0;
   color: var(--text_secondary);
@@ -40,7 +40,7 @@
   line-height: 1.7;
 }
 
-.menuPage .categoryNav {
+.menuPage .categoryNav{
   position: sticky;
   z-index: 5;
   top: 0;
@@ -50,7 +50,7 @@
   box-shadow: var(--shadow_soft);
 }
 
-.menuPage .categoryNavInner {
+.menuPage .categoryNavInner{
   display: flex;
   width: min(1120px, 100%);
   min-height: 64px;
@@ -64,7 +64,7 @@
   scrollbar-color: var(--border_color) transparent;
 }
 
-.menuPage .categoryLink {
+.menuPage .categoryLink{
   flex: 0 0 auto;
   padding: 11px 15px;
   border-radius: 999px;
@@ -77,48 +77,48 @@
     background-color var(--transition);
 }
 
-.menuPage .categoryLink:hover {
+.menuPage .categoryLink:hover{
   color: var(--brand-primary);
   background: var(--section-color);
 }
 
-.menuPage .categoryLinkActive {
+.menuPage .categoryLinkActive{
   color: var(--text_bt_color);
   background: var(--brand-primary);
 }
 
-.menuPage .categoryLinkActive:hover {
+.menuPage .categoryLinkActive:hover{
   color: var(--text_bt_color);
   background: var(--brand-secondary);
 }
 
-.menuPage .menuContent {
+.menuPage .menuContent{
   width: min(1120px, 100%);
   margin: 0 auto;
   padding: 26px 24px 96px;
 }
 
-.menuPage .categorySection {
+.menuPage .categorySection{
   padding: 70px 0 62px;
   scroll-margin-top: 84px;
 }
 
-.menuPage .categorySection + .categorySection {
+.menuPage .categorySection + .categorySection{
   border-top: 1px solid var(--border_color);
 }
 
-.menuPage .sectionHeading {
+.menuPage .sectionHeading{
   max-width: 680px;
   margin: 0 auto 30px;
   text-align: center;
 }
 
-.menuPage .sectionEyebrow {
+.menuPage .sectionEyebrow{
   margin-bottom: 10px;
   font-size: 10px;
 }
 
-.menuPage .sectionHeading h2 {
+.menuPage .sectionHeading h2{
   margin: 0;
   color: var(--brand-primary);
   font-family: var(--font_heading);
@@ -127,20 +127,20 @@
   line-height: 1.15;
 }
 
-.menuPage .categoryDescription {
+.menuPage .categoryDescription{
   margin: 12px 0 0;
   color: var(--text_secondary);
   font-size: 15px;
   line-height: 1.65;
 }
 
-.menuPage .menuGrid {
+.menuPage .menuGrid{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 16px;
 }
 
-.menuPage .menuCard {
+.menuPage .menuCard{
   min-width: 0;
   padding: 23px 24px 20px;
   border: 1px solid var(--border_color);
@@ -153,20 +153,20 @@
     transform var(--transition);
 }
 
-.menuPage .menuCard:hover {
+.menuPage .menuCard:hover{
   transform: translateY(-3px);
   border-color: var(--brand-gold);
   box-shadow: var(--shadow_medium);
 }
 
-.menuPage .productHeading {
+.menuPage .productHeading{
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
 
-.menuPage .productHeading h3 {
+.menuPage .productHeading h3{
   margin: 0;
   color: var(--brand-primary);
   font-family: var(--font_heading);
@@ -174,27 +174,27 @@
   font-weight: 600;
 }
 
-.menuPage .productUnit {
+.menuPage .productUnit{
   flex: 0 0 auto;
   color: var(--brand-accent);
   font-size: 12px;
   font-weight: 700;
 }
 
-.menuPage .productDescription {
+.menuPage .productDescription{
   margin: 11px 0 18px;
   color: var(--text_secondary);
   font-size: 14px;
   line-height: 1.65;
 }
 
-.menuPage .productDetails {
+.menuPage .productDetails{
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.menuPage .productDetails span {
+.menuPage .productDetails span{
   padding: 6px 10px;
   border-radius: 999px;
   background: var(--section-color);
@@ -204,100 +204,100 @@
   text-transform: capitalize;
 }
 
-@media (max-width: 600px) {
-  .menuPage .hero {
+@media (max-width: 600px){
+  .menuPage .hero{
     padding: 62px 20px 56px;
   }
 
-  .menuPage .heroDescription {
+  .menuPage .heroDescription{
     max-width: 420px;
     font-size: 15px;
   }
 
-  .menuPage .categoryNavInner {
+  .menuPage .categoryNavInner{
     min-height: 58px;
     justify-content: flex-start;
     gap: 4px;
     padding: 0 14px;
   }
 
-  .menuPage .categoryLink {
+  .menuPage .categoryLink{
     padding: 10px 13px;
     font-size: 12px;
   }
 
-  .menuPage .menuContent {
+  .menuPage .menuContent{
     padding: 10px 20px 64px;
   }
 
-  .menuPage .categorySection {
+  .menuPage .categorySection{
     padding: 54px 0 46px;
     scroll-margin-top: 72px;
   }
 
-  .menuPage .sectionHeading {
+  .menuPage .sectionHeading{
     margin-bottom: 24px;
   }
 
-  .menuPage .menuGrid {
+  .menuPage .menuGrid{
     grid-template-columns: 1fr;
     gap: 12px;
   }
 }
 
-@media (max-width: 450px) {
-  .menuPage .hero {
+@media (max-width: 450px){
+  .menuPage .hero{
     padding: 48px 18px 42px;
   }
 
-  .menuPage .eyebrow {
+  .menuPage .eyebrow{
     margin-bottom: 10px;
     font-size: 10px;
     letter-spacing: 0.14em;
   }
 
-  .menuPage .hero h1 {
+  .menuPage .hero h1{
     font-size: 44px;
   }
 
-  .menuPage .heroDescription {
+  .menuPage .heroDescription{
     margin-top: 12px;
     font-size: 14px;
     line-height: 1.55;
   }
 
-  .menuPage .categoryNavInner {
+  .menuPage .categoryNavInner{
     min-height: 52px;
     padding: 0 10px;
   }
 
-  .menuPage .categoryLink {
+  .menuPage .categoryLink{
     padding: 9px 11px;
     font-size: 11px;
   }
 
-  .menuPage .menuContent {
+  .menuPage .menuContent{
     padding: 4px 16px 48px;
   }
 
-  .menuPage .categorySection {
+  .menuPage .categorySection{
     padding: 42px 0 36px;
     scroll-margin-top: 62px;
   }
 
-  .menuPage .sectionHeading h2 {
+  .menuPage .sectionHeading h2{
     font-size: 30px;
   }
 
-  .menuPage .categoryDescription {
+  .menuPage .categoryDescription{
     font-size: 14px;
   }
 
-  .menuPage .menuCard {
+  .menuPage .menuCard{
     padding: 19px 17px 17px;
   }
 
-  .menuPage .productHeading h3 {
+  .menuPage .productHeading h3{
     font-size: 19px;
   }
 }
