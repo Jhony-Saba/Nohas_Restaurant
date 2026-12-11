@@ -1,9 +1,36 @@
-
-import Image from "next/image";
+"use client";
+import { useEffect, useRef } from "react";
+import { useInView } from "react-intersection-observer";
 import Link from "next/link";
+import{useCurrentPath} from "../components/PathIndex";
+
 import "./story.module.css";
 
 export default function AboutPage() {
+const videoRef = useRef<HTMLVideoElement>(null);
+ const pathname = useCurrentPath();
+  const { ref, inView } = useInView({
+    threshold: 0.3,
+    triggerOnce: false,
+  });
+
+  useEffect(() => {
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    if (inView && pathname === "/Story") {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+
+    return () => {
+      video.pause();
+    };
+  }, [inView, pathname]);
+
+  
   return (
     <main className="about-page">
       {/* Hero */}
@@ -20,14 +47,13 @@ export default function AboutPage() {
 
       {/* Our Beginning */}
       <section className="story-intro section-container">
-        <div className="story-image">
+        <div className="story-image"  ref={ref}>
        <video
   src="/images/story/Kibbeh.mp4"
-  autoPlay
-  muted
+  ref={videoRef}
   loop
   playsInline
-  preload="auto"
+  preload="none"
   poster="/images/about/nohas-kitchen.jpg"
   aria-label="Traditional Lebanese kibbeh preparation"
   className="about-video"

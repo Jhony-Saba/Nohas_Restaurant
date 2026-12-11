@@ -4,6 +4,7 @@ import "./globals.css";
 import {Header} from "./components/layout/Header";
 import {NavBar} from "./components/layout/NavBar";
 import {Footer} from "./components/layout/Footer";
+import {PathProvider} from  "./components/PathIndex"
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -43,10 +44,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       
       <body className="min-h-full flex flex-col">
+        <PathProvider>
       <Header><NavBar/></Header>
         {children}
         <Footer/>
-  
+  </PathProvider>
       </body>
     </html>
   );
