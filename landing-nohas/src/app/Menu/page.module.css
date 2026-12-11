@@ -226,6 +226,16 @@
     font-size: 12px;
   }
 
+.menuPage .categoryLinkActive{
+  color: var(--text_bt_color);
+  background: var(--brand-primary);
+}
+
+.menuPage .categoryLinkActive:hover{
+  color: var(--text_bt_color);
+  background: var(--brand-secondary);
+}
+
   .menuPage .menuContent{
     padding: 10px 20px 64px;
   }
@@ -275,7 +285,15 @@
     padding: 9px 11px;
     font-size: 11px;
   }
+.menuPage .categoryLinkActive{
+  color: var(--text_bt_color);
+  background: var(--brand-primary);
+}
 
+.menuPage .categoryLinkActive:hover{
+  color: var(--text_bt_color);
+  background: var(--brand-secondary);
+}
   .menuPage .menuContent{
     padding: 4px 16px 48px;
   }

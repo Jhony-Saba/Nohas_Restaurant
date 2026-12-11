@@ -1,4 +1,5 @@
 "use client";
+import "intersection-observer";
 import { useEffect, useRef } from "react";
 import { useInView } from "react-intersection-observer";
 import Link from "next/link";

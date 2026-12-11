@@ -1,71 +1,18 @@
 "use client";
-
+import "intersection-observer";
 import { useEffect, useState } from "react";
 import { MenuData } from "./MenuData";
 import  "./page.module.css";
-
+import { useInView } from "react-intersection-observer";
 export default function MenuPage() {
   const [activeCategory, setActiveCategory] = useState(MenuData[0]?.slug ?? "");
   // Function responsible for detecting which category
   // is currently visible while the user scrolls.
-useEffect(() => {
-  const updateActiveCategory = () => {
-    const activeOffset = 190;
 
-    let currentCategory = MenuData[0]?.slug ?? "";
+  
 
-    for (const category of MenuData) {
-      const section = document.getElementById(category.slug);
 
-      if (
-        section &&
-        section.getBoundingClientRect().top <= activeOffset
-      ) {
-        currentCategory = category.slug;
-      }
-    }
-
-    // Cross-browser bottom detection
-    const scrollElement = document.scrollingElement;
-
-    if (scrollElement) {
-      const isAtBottom =
-        scrollElement.scrollTop + window.innerHeight >=
-        scrollElement.scrollHeight - 10;
-
-      if (isAtBottom) {
-        currentCategory =
-          MenuData[MenuData.length - 1]?.slug ?? currentCategory;
-      }
-    }
-
-    setActiveCategory(currentCategory);
-  };
-
-  updateActiveCategory();
-
-  window.addEventListener("scroll", updateActiveCategory, {
-    passive: true,
-  });
-
-  window.addEventListener("resize", updateActiveCategory);
-
-  window.visualViewport?.addEventListener(
-    "resize",
-    updateActiveCategory
-  );
-
-  return () => {
-    window.removeEventListener("scroll", updateActiveCategory);
-    window.removeEventListener("resize", updateActiveCategory);
-
-    window.visualViewport?.removeEventListener(
-      "resize",
-      updateActiveCategory
-    );
-  };
-}, []);
-
+  
   return (
     <main className="menuPage ">
       <header className="hero">
@@ -97,36 +44,73 @@ className={`categoryLink ${
 
       <div className="menuContent">
         {MenuData.map((category) => (
-          <section
-            className="categorySection"
-            key={category.id}
-            id={category.slug}
-            aria-labelledby={`${category.slug}-heading`}
-          >
-            <div className="sectionHeading">
-              <p className="sectionEyebrow">From our kitchen</p>
-              <h2 id={`${category.slug}-heading`}>{category.name}</h2>
-              <p className="categoryDescription">{category.description}</p>
-            </div>
-
-            <div className="menuGrid">
-              {category.products.map((product) => (
-                <article className="menuCard" key={product.id}>
-                  <div className="productHeading">
-                    <h3>{product.name}</h3>
-                    <span className="productUnit">/{product.unit}</span>
-                  </div>
-                  <p className="productDescription">{product.description}</p>
-                  <div className="productDetails">
-                    <span>{product.storage}</span>
-                    <span>{product.preparation.replaceAll("-", " ")}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
+      <FoodSection category={category} setActiveCategory={setActiveCategory} key={category.id}/>
+         
         ))}
       </div>
     </main>
   );
 }
+interface FoodSectionProps {
+  category: (typeof MenuData)[number];
+  setActiveCategory: (slug: string) => void;
+}
+
+function FoodSection({ category,setActiveCategory,}: FoodSectionProps) {
+  const { ref, inView } = useInView({
+    threshold: 0.3,
+  });
+
+  useEffect(() => {
+    if (inView) {
+      setActiveCategory(category.slug);
+    }
+  }, [inView, category.slug, setActiveCategory]);
+
+  return (
+    <section
+      ref={ref}
+      className="categorySection"
+      id={category.slug}
+      aria-labelledby={`${category.slug}-heading`}
+    >
+      <div className="sectionHeading">
+        <p className="sectionEyebrow">From our kitchen</p>
+
+        <h2 id={`${category.slug}-heading`}>
+          {category.name}
+        </h2>
+
+        <p className="categoryDescription">
+          {category.description}
+        </p>
+      </div>
+
+      <div className="menuGrid">
+        {category.products.map((product) => (
+          <article className="menuCard" key={product.id}>
+            <div className="productHeading">
+              <h3>{product.name}</h3>
+              <span className="productUnit">/{product.unit}</span>
+            </div>
+
+            <p className="productDescription">
+              {product.description}
+            </p>
+
+            <div className="productDetails">
+              <span>{product.storage}</span>
+              <span>
+                {product.preparation.replaceAll("-", " ")}
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
+
+
