@@ -1,4 +1,5 @@
 "use client";
+
 import "intersection-observer";
 import { useEffect, useRef } from "react";
 import { useInView } from "react-intersection-observer";
@@ -17,7 +18,7 @@ const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const video = videoRef.current;
-
+ console.log(inView)
     if (!video) return;
 
     if (inView && pathname === "/Story") {
@@ -53,9 +54,10 @@ const videoRef = useRef<HTMLVideoElement>(null);
   src="/images/story/Kibbeh.mp4"
   ref={videoRef}
   loop
+  
   playsInline
   preload="none"
-  poster="/images/about/nohas-kitchen.jpg"
+  poster="/images/home/hero.jpeg"
   aria-label="Traditional Lebanese kibbeh preparation"
   className="about-video"
 />

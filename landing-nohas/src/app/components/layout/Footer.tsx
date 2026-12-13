@@ -2,6 +2,9 @@
 import "./Footer.module.css";
 import { siteConfig } from "@/config/siteConfig";
 import {useEffect,useState} from "react" 
+const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+ siteConfig.location.KitchengoogleMaps,
+)}`;
 export function Footer() {
    const [year,setYear]=useState<string>("");
 useEffect(() => {
@@ -52,7 +55,7 @@ useEffect(() => {
           />
 
           <a
-            href={siteConfig.location.VillagegoogleMaps}
+            href={directionsUrl}
             target="_blank"
             
             

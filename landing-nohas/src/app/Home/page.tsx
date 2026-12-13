@@ -56,7 +56,7 @@ export default function HomePage() {
             to your table.
           </p>
 
-          <a href="/about" className="btn btn-secondary">
+          <a href="/Story" className="btn btn-secondary">
             Learn More <span>→</span>
           </a>
         </div>
@@ -136,7 +136,7 @@ export default function HomePage() {
             Enjoy our homemade dishes, wherever you are.
           </p>
 
-          <a href="/contact" className="btn btn-primary">
+          <a href="/Contact" className="btn btn-primary">
             Contact Us <span>→</span>
           </a>
         </div>

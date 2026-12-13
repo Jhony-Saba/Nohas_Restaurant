@@ -8,7 +8,7 @@ export function Header({ children }: { children: React.ReactNode }) {
         <p>{siteConfig.brand.slogan}</p>
       </div>
       <div className="navigation">{children}</div>
-      <a className="orderButton" href="#">
+      <a className="orderButton" href={`tel:${siteConfig.contact.phone.number}`}>
         {siteConfig.button.orderNow}
         <span aria-hidden="true">↗</span>
       </a>

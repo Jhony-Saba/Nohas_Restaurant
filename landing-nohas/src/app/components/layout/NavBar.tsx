@@ -7,7 +7,7 @@ function NavBar() {
       <Link href="/Home">Home</Link>
       <Link href="/Menu">Menu</Link>
       <Link href="/Story">Our Story</Link>
-      <Link href="/contact">Contact</Link>
+      <Link href="/Contact">Contact</Link>
     </nav>
   );
 }

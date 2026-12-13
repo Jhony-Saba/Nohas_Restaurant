@@ -58,11 +58,13 @@ interface FoodSectionProps {
 
 function FoodSection({ category,setActiveCategory,}: FoodSectionProps) {
   const { ref, inView } = useInView({
-    threshold: 0.3,
+    rootMargin: "-150px 0px -150px 0px",
+    threshold: 0,
   });
-
   useEffect(() => {
+   
     if (inView) {
+      
       setActiveCategory(category.slug);
     }
   }, [inView, category.slug, setActiveCategory]);
@@ -107,7 +109,7 @@ function FoodSection({ category,setActiveCategory,}: FoodSectionProps) {
           </article>
         ))}
       </div>
-    </section>
+       </section>
   );
 }
 
