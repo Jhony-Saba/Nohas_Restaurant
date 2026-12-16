@@ -1,6 +1,8 @@
 import "./Header.module.css";
 import { siteConfig } from "@/config/siteConfig";
 export function Header({ children }: { children: React.ReactNode }) {
+  const whatsappLink = `https://wa.me/961${siteConfig.contact.whatsApp.number}`;
+
   return (
     <header className="header">
       <div className="logo">
@@ -8,7 +10,7 @@ export function Header({ children }: { children: React.ReactNode }) {
         <p>{siteConfig.brand.slogan}</p>
       </div>
       <div className="navigation">{children}</div>
-      <a className="orderButton" href={`tel:${siteConfig.contact.phone.number}`}>
+      <a className="orderButton" target="_blank" href={whatsappLink}>
         {siteConfig.button.orderNow}
         <span aria-hidden="true">↗</span>
       </a>

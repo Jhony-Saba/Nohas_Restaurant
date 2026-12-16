@@ -89,11 +89,13 @@ function FoodSection({ category,setActiveCategory,}: FoodSectionProps) {
       </div>
 
       <div className="menuGrid">
-        {category.products.map((product) => (
+        {category.products  .filter((product) => product.isAvailable)
+        .map((product) => (
+          
           <article className="menuCard" key={product.id}>
             <div className="productHeading">
               <h3>{product.name}</h3>
-              <span className="productUnit">/{product.unit}</span>
+              <span className="productUnit">{product.unitNumber}/{product.unit}</span>
             </div>
 
             <p className="productDescription">
@@ -105,6 +107,9 @@ function FoodSection({ category,setActiveCategory,}: FoodSectionProps) {
               <span>
                 {product.preparation.replaceAll("-", " ")}
               </span>
+            </div>
+            <div className="productPrice">
+              <span>{product.price} $</span>
             </div>
           </article>
         ))}

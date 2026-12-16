@@ -55,9 +55,7 @@ export default function ContactPage() {
             <span className="icon" aria-hidden="true">✉</span>
             <span className="cardLabel">WhatsApp</span>
             <span className="cardValue">Send us a message</span>
-            <span className="cardAction">
-              Chat with us <span aria-hidden="true">→</span>
-            </span>
+            <span className="cardAction">Chat with us <span aria-hidden="true">→</span> </span>
           </a>
 
           <a
